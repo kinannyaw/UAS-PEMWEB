@@ -1,0 +1,258 @@
+/* aset/css/gaya.css - Tema Pastel & Pop untuk Anggota 2 (UI/UX) */
+
+:root {
+  --bg-page: #c8d8f0;
+  --bg-card: #f8f9fc;
+  --bg-surface: #ffffff;
+  --text-main: #1a1c20;
+  --text-muted: #555b66;
+  --accent-blue: #2c58e8;
+  --accent-blue-dark: #1f44bd;
+  --accent-green: #7eb88c;
+  --accent-green-light: #a8d5b5;
+  --accent-yellow: #f7e56e;
+  --accent-pink: #e85a9c;
+  --border-subtle: #d6dfed;
+  --shadow-card: 0 6px 18px rgba(26, 28, 32, 0.08);
+  --radius-card: 14px;
+  --radius-badge: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Navigasi */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 24px;
+}
+
+.header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  color: var(--accent-blue);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--accent-green-light);
+  color: var(--text-main);
+}
+
+/* Konten Utama & Kartu */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-white {
+  background-color: var(--bg-surface);
+}
+
+/* Tipografi & Badge */
+.display-title {
+  color: var(--accent-blue);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.badge-green {
+  display: inline-block;
+  background-color: var(--accent-green);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-badge);
+}
+
+.badge-yellow {
+  display: inline-block;
+  background-color: var(--accent-yellow);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-badge);
+}
+
+.badge-pink {
+  display: inline-block;
+  background-color: var(--accent-pink);
+  color: var(--bg-surface);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-badge);
+}
+
+/* Tombol */
+.btn {
+  display: inline-block;
+  background-color: var(--accent-blue);
+  color: var(--bg-surface);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent-blue-dark);
+  transform: translateY(-1px);
+}
+
+.btn-mint {
+  background-color: var(--accent-green-light);
+  color: var(--text-main);
+}
+
+.btn-mint:hover {
+  background-color: var(--accent-green);
+}
+
+.btn-pink {
+  background-color: var(--accent-pink);
+  color: var(--bg-surface);
+}
+
+/* Form & Subkategori Dinamis */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+.subkategori-group.is-hidden {
+  display: none;
+}
+
+/* Tabel */
+.table-wrap {
+  overflow-x: auto;
+  background-color: var(--bg-surface);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+th {
+  background-color: var(--accent-green-light);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 16px 24px;
+}
