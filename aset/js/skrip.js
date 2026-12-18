@@ -1,78 +1,135 @@
-/* aset/js/skrip.js - Subkategori dinamis & interaksi UI dasar */
+document.addEventListener('DOMContentLoaded', function () {
 
-document.addEventListener('DOMContentLoaded', () => {
-  const selectKategori = document.querySelector('[data-subkategori-source], #kategori');
-  const selectSubkategori = document.querySelector('[data-subkategori-target], #subkategori');
-  const grupSubkategori = document.querySelector('.subkategori-group');
+    // KONFIRMASI TINDAKAN
+    const elemenKonfirmasi = document.querySelectorAll(
+        '[data-konfirmasi]'
+    );
 
-  // Opsional: peta subkategori default jika opsi belum di-render dari PHP/database
-  const petaSubkategori = {
-    berita: ['Kampus', 'Prestasi', 'Kegiatan'],
-    opini: ['Sosial', 'Teknologi', 'Budaya'],
-    dokumentasi: ['Foto', 'Video', 'Poster']
-  };
+    elemenKonfirmasi.forEach(function (elemen) {
 
-  function perbaruiSubkategori() {
-    if (!selectKategori || !selectSubkategori) return;
+        elemen.addEventListener('click', function (event) {
 
-    const nilaiKategori = selectKategori.value.trim().toLowerCase();
-    const nilaiTerpilihSebelumnya = selectSubkategori.dataset.selected || selectSubkategori.value;
+            const pesan = elemen.getAttribute('data-konfirmasi')
+                || 'Apakah kamu yakin ingin melanjutkan?';
 
-    // Jika opsi di <select> subkategori memiliki atribut data-kategori, filter berdasarkan itu
-    const semuaOpsi = Array.from(selectSubkategori.options);
-    const punyaAtributKategori = semuaOpsi.some((opt) => opt.dataset.kategori);
+            if (!confirm(pesan)) {
+                event.preventDefault();
+            }
 
-    if (punyaAtributKategori) {
-      let adaCocok = false;
-      semuaOpsi.forEach((opt) => {
-        if (!opt.value) {
-          opt.hidden = false;
-          return;
-        }
-        const cocok = opt.dataset.kategori.toLowerCase() === nilaiKategori;
-        opt.hidden = !cocok;
-        if (cocok) adaCocok = true;
-      });
-      if (!adaCocok) {
-        selectSubkategori.value = '';
-      }
-      if (grupSubkategori) {
-        grupSubkategori.classList.toggle('is-hidden', !nilaiKategori);
-      }
-      return;
-    }
+        });
 
-    // Fallback menggunakan petaSubkategori jika opsi belum diisi
-    const daftar = petaSubkategori[nilaiKategori] || [];
-    selectSubkategori.innerHTML = '<option value="">-- Pilih Subkategori --</option>';
-
-    daftar.forEach((item) => {
-      const opsi = document.createElement('option');
-      opsi.value = item.toLowerCase();
-      opsi.textContent = item;
-      if (item.toLowerCase() === nilaiTerpilihSebelumnya.toLowerCase()) {
-        opsi.selected = true;
-      }
-      selectSubkategori.appendChild(opsi);
     });
 
-    if (grupSubkategori) {
-      grupSubkategori.classList.toggle('is-hidden', daftar.length === 0);
-    }
-  }
 
-  if (selectKategori) {
-    selectKategori.addEventListener('change', perbaruiSubkategori);
-    perbaruiSubkategori();
-  }
+    // KONFIRMASI FORM
+    const formKonfirmasi = document.querySelectorAll(
+        'form[data-konfirmasi-form]'
+    );
 
-  // Konfirmasi hapus pada elemen dengan data-konfirmasi
-  document.querySelectorAll('[data-konfirmasi]').forEach((el) => {
-    el.addEventListener('click', (event) => {
-      const pesan = el.getAttribute('data-konfirmasi') || 'Yakin ingin melanjutkan tindakan ini?';
-      if (!window.confirm(pesan)) {
-        event.preventDefault();
-      }
+    formKonfirmasi.forEach(function (form) {
+
+        form.addEventListener('submit', function (event) {
+
+            const pesan = form.getAttribute('data-konfirmasi-form')
+                || 'Apakah data sudah benar?';
+
+            if (!confirm(pesan)) {
+                event.preventDefault();
+            }
+
+        });
+
     });
-  });
+
+
+    // MENUTUP ALERT
+    const daftarAlert = document.querySelectorAll('.alert');
+
+    daftarAlert.forEach(function (alert) {
+
+        alert.style.position = 'relative';
+
+        const tombolTutup = document.createElement('button');
+
+        tombolTutup.type = 'button';
+        tombolTutup.innerHTML = '&times;';
+        tombolTutup.setAttribute('aria-label', 'Tutup notifikasi');
+
+        tombolTutup.style.cssText = `
+            position: absolute;
+            right: 12px;
+            top: 8px;
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            cursor: pointer;
+            color: inherit;
+        `;
+
+        tombolTutup.addEventListener('click', function () {
+            alert.remove();
+        });
+
+        alert.appendChild(tombolTutup);
+
+    });
+
+
+    // MENAMPILKAN / MENYEMBUNYIKAN PASSWORD
+    const inputPassword = document.querySelectorAll(
+        'input[type="password"]'
+    );
+
+    inputPassword.forEach(function (input) {
+
+        const tombol = document.createElement('button');
+
+        tombol.type = 'button';
+        tombol.textContent = 'Lihat';
+        tombol.className = 'tombol tombol-outline tombol-kecil';
+
+        tombol.style.marginTop = '8px';
+
+        tombol.addEventListener('click', function () {
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                tombol.textContent = 'Sembunyikan';
+            } else {
+                input.type = 'password';
+                tombol.textContent = 'Lihat';
+            }
+
+        });
+
+        input.insertAdjacentElement('afterend', tombol);
+
+    });
+
+
+    // MENCEGAH KLIK SUBMIT BERULANG
+    const semuaForm = document.querySelectorAll('form');
+
+    semuaForm.forEach(function (form) {
+
+        form.addEventListener('submit', function () {
+
+            const tombolSubmit = form.querySelector(
+                'button[type="submit"], input[type="submit"]'
+            );
+
+            if (tombolSubmit && form.checkValidity()) {
+
+                tombolSubmit.disabled = true;
+
+                if (tombolSubmit.tagName === 'BUTTON') {
+                    tombolSubmit.textContent = 'Memproses...';
+                }
+
+            }
+
+        });
+
+    });
+
 });
