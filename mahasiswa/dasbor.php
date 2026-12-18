@@ -42,7 +42,7 @@ $terbaru = mysqli_stmt_get_result($stmt_terbaru);
 
 // Memanggil komponen header (kepala) dan sidebar/navbar (navigasi) buatan Anggota 2
 include '../komponen/kepala.php';
-include '../komponen/navigasi.php';
+require_once '../komponen/navigasi.php';
 ?>
 
 <main class="container">
