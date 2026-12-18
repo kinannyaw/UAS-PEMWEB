@@ -1,258 +1,609 @@
-/* aset/css/gaya.css - Tema Pastel & Pop untuk Anggota 2 (UI/UX) */
-
-:root {
-  --bg-page: #c8d8f0;
-  --bg-card: #f8f9fc;
-  --bg-surface: #ffffff;
-  --text-main: #1a1c20;
-  --text-muted: #555b66;
-  --accent-blue: #2c58e8;
-  --accent-blue-dark: #1f44bd;
-  --accent-green: #7eb88c;
-  --accent-green-light: #a8d5b5;
-  --accent-yellow: #f7e56e;
-  --accent-pink: #e85a9c;
-  --border-subtle: #d6dfed;
-  --shadow-card: 0 6px 18px rgba(26, 28, 32, 0.08);
-  --radius-card: 14px;
-  --radius-badge: 6px;
-}
+/* =====================================
+   RAMS - GLOBAL STYLE
+===================================== */
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --warna-utama: #2c58e8;
+    --warna-gelap: #1d2b53;
+    --warna-latar: #f5f7fc;
+    --warna-putih: #ffffff;
+    --warna-teks: #252b36;
+    --warna-abu: #697386;
+    --warna-border: #e1e6ef;
+    --warna-hijau: #16a36a;
+    --warna-merah: #dc3545;
+    --warna-kuning: #f2a900;
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.5;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+    line-height: 1.6;
+    min-height: 100vh;
 }
 
-/* Header & Navigasi */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
 .site-header {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 14px 24px;
+    background: var(--warna-putih);
+    border-bottom: 1px solid var(--warna-border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
 .header-inner {
-  max-width: 1140px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .brand-title {
-  color: var(--accent-blue);
-  font-weight: 800;
-  font-size: 1.25rem;
-  text-decoration: none;
-  letter-spacing: -0.02em;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--warna-utama);
 }
 
+/* =====================================
+   NAVIGASI
+===================================== */
+
 .nav-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 .nav-link {
-  color: var(--text-main);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.92rem;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 8px;
+    color: var(--warna-abu);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background: #edf2ff;
+    color: var(--warna-utama);
+}
+
+/* =====================================
+   JUDUL HALAMAN
+===================================== */
+
+.header-halaman {
+    margin-bottom: 25px;
+}
+
+.header-halaman h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--warna-gelap);
+}
+
+.subtitle {
+    color: var(--warna-abu);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--warna-abu);
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   KARTU
+===================================== */
+
+.kartu {
+    background: var(--warna-putih);
+    border: 1px solid var(--warna-border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.kartu-biru {
+    border-left: 5px solid var(--warna-utama);
+}
+
+.kartu-hijau {
+    border-left: 5px solid var(--warna-hijau);
+}
+
+.kartu-kuning {
+    border-left: 5px solid var(--warna-kuning);
+}
+
+.kartu-merah {
+    border-left: 5px solid var(--warna-merah);
+}
+
+.grid-kartu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.angka {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--warna-utama);
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.kartu-form {
+    background: white;
+    border: 1px solid var(--warna-border);
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.grup-form,
+.form-group {
+    margin-bottom: 18px;
+}
+
+.grup-form label,
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.grup-form input,
+.grup-form select,
+.grup-form textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #d7dce5;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    transition: 0.2s;
+}
+
+.grup-form input:focus,
+.grup-form select:focus,
+.grup-form textarea:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--warna-utama);
+    box-shadow: 0 0 0 3px rgba(44,88,232,0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* =====================================
+   TOMBOL
+===================================== */
+
+.tombol {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.tombol-biru {
+    background: var(--warna-utama);
+    color: white;
+}
+
+.tombol-biru:hover {
+    background: #1f43bd;
+}
+
+.tombol-outline {
+    background: white;
+    color: var(--warna-utama);
+    border: 1px solid var(--warna-utama);
+}
+
+.tombol-outline:hover {
+    background: #edf2ff;
+}
+
+.tombol-merah {
+    background: var(--warna-merah);
+    color: white;
+}
+
+.tombol-kecil {
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+.aksi-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* =====================================
+   TABEL
+===================================== */
+
+.kartu-tabel {
+    background: white;
+    border: 1px solid var(--warna-border);
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.tabel {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.tabel th,
+.tabel td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--warna-border);
+    font-size: 14px;
+}
+
+.tabel th {
+    background: #f3f6fc;
+    color: var(--warna-gelap);
+    font-weight: 700;
+}
+
+.tabel tr:hover td {
+    background: #fafbff;
+}
+
+/* =====================================
+   BADGE STATUS
+===================================== */
+
+.badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-terkirim {
+    background: #e5efff;
+    color: #2454c5;
+}
+
+.status-terbit {
+    background: #dcf8e9;
+    color: #16834f;
+}
+
+.status-tolak {
+    background: #ffe5e5;
+    color: #c52b36;
+}
+
+.badge-kategori {
+    background: #edf0ff;
+    color: #4355b5;
+}
+
+/* =====================================
+   ALERT
+===================================== */
+
+.alert {
+    padding: 14px 17px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.alert-sukses {
+    background: #e2f7eb;
+    color: #176b40;
+}
+
+.alert-error {
+    background: #ffe8e8;
+    color: #a5232d;
+}
+
+/* =====================================
+   DETAIL PENGAJUAN
+===================================== */
+
+.kartu-detail {
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    border: 1px solid var(--warna-border);
+    margin-bottom: 20px;
+}
+
+.form-pengajuan {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.site-footer {
+    margin-top: 50px;
+    background: white;
+    border-top: 1px solid var(--warna-border);
+    padding: 22px;
+    color: var(--warna-abu);
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-bar {
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 8px 10px;
+    }
+
+    .header-halaman h1 {
+        font-size: 23px;
+    }
+
+    .grid-kartu {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu {
+        padding: 17px;
+    }
+
+    .main-content {
+        padding: 0 14px;
+    }
+}
+
+/* =========================================
+   RAMS - PASTEL COLOR OVERRIDE
+   Hanya mengganti warna, bukan layout
+========================================= */
+
+:root {
+    --cream: #FAF8F5;
+    --cream-dark: #F0ECE7;
+
+    --yellow: #BDEEDB;
+    --yellow-dark: #91DDBF;
+
+    --black: #292832;
+    --white: #FFFFFF;
+
+    --gray: #EDEAE5;
+    --green: #BDEEDB;
+    --red: #F2C2C5;
+
+    --pink: #F2C2C5;
+    --peach: #F8DDBD;
+    --lavender: #D6D1F5;
+    --mint: #BDEEDB;
+
+    --border: 2px solid #292832;
+    --shadow: 4px 5px 0 #292832;
+}
+
+/* BACKGROUND */
+body {
+    background: var(--cream);
+    color: var(--black);
+}
+
+/* HEADER */
+.site-header {
+    background: var(--cream);
+}
+
+/* NAVIGASI */
+.nav-bar {
+    background: #F0ECE7;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  background-color: var(--accent-green-light);
-  color: var(--text-main);
+    background: var(--mint);
+    color: var(--black);
 }
 
-/* Konten Utama & Kartu */
-.main-content {
-  flex: 1;
-  width: 100%;
-  max-width: 1140px;
-  margin: 24px auto;
-  padding: 0 24px;
+/* KARTU */
+.kartu-biru {
+    background: var(--lavender);
 }
 
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+.kartu-hijau {
+    background: var(--mint);
 }
 
-.card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 20px;
-  margin-bottom: 20px;
+.kartu-kuning {
+    background: var(--peach);
 }
 
-.card-white {
-  background-color: var(--bg-surface);
+.kartu-merah {
+    background: var(--pink);
 }
 
-/* Tipografi & Badge */
-.display-title {
-  color: var(--accent-blue);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+/* FORM */
+.grup-form input,
+.grup-form select,
+.grup-form textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #FFFEFC;
 }
 
-.text-muted {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+.grup-form input:focus,
+.grup-form select:focus,
+.grup-form textarea:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    background: #F0FBF6;
 }
 
-.badge-green {
-  display: inline-block;
-  background-color: var(--accent-green);
-  color: var(--text-main);
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 4px 10px;
-  border-radius: var(--radius-badge);
+/* TOMBOL */
+.tombol,
+.tombol-biru {
+    background: var(--mint);
+    color: var(--black);
 }
 
-.badge-yellow {
-  display: inline-block;
-  background-color: var(--accent-yellow);
-  color: var(--text-main);
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 4px 10px;
-  border-radius: var(--radius-badge);
+.tombol:hover,
+.tombol-biru:hover {
+    background: var(--yellow-dark);
 }
 
-.badge-pink {
-  display: inline-block;
-  background-color: var(--accent-pink);
-  color: var(--bg-surface);
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 4px 10px;
-  border-radius: var(--radius-badge);
+.tombol-outline {
+    background: var(--white);
+    color: var(--black);
 }
 
-/* Tombol */
-.btn {
-  display: inline-block;
-  background-color: var(--accent-blue);
-  color: var(--bg-surface);
-  font-weight: 700;
-  text-decoration: none;
-  padding: 9px 16px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+/* TABEL */
+.tabel th {
+    background: #EDEAE5;
 }
 
-.btn:hover {
-  background-color: var(--accent-blue-dark);
-  transform: translateY(-1px);
+.tabel tr:hover td {
+    background: #F7F5F1;
 }
 
-.btn-mint {
-  background-color: var(--accent-green-light);
-  color: var(--text-main);
+/* STATUS */
+.status-terkirim {
+    background: var(--lavender);
+    color: var(--black);
 }
 
-.btn-mint:hover {
-  background-color: var(--accent-green);
+.status-terbit {
+    background: var(--mint);
+    color: var(--black);
 }
 
-.btn-pink {
-  background-color: var(--accent-pink);
-  color: var(--bg-surface);
+.status-tolak {
+    background: var(--pink);
+    color: var(--black);
 }
 
-/* Form & Subkategori Dinamis */
-.form-group {
-  margin-bottom: 14px;
+.badge-kategori {
+    background: var(--peach);
+    color: var(--black);
 }
 
-.form-label {
-  display: block;
-  font-weight: 700;
-  font-size: 0.9rem;
-  margin-bottom: 6px;
+/* ALERT */
+.alert-sukses {
+    background: #DDF3E9;
 }
 
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  background-color: var(--bg-surface);
-  color: var(--text-main);
-  font-family: inherit;
+.alert-error {
+    background: #F9DEDC;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid var(--accent-blue);
-  border-color: var(--accent-blue);
+/* BERANDA */
+.beranda-konten {
+    background: var(--mint);
 }
 
-.subkategori-group.is-hidden {
-  display: none;
+/* KARTU FITUR */
+.fitur-rams:nth-child(1) {
+    background: var(--pink);
 }
 
-/* Tabel */
-.table-wrap {
-  overflow-x: auto;
-  background-color: var(--bg-surface);
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
+.fitur-rams:nth-child(2) {
+    background: var(--peach);
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.fitur-rams:nth-child(3) {
+    background: var(--lavender);
 }
 
-th,
-td {
-  padding: 10px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-th {
-  background-color: var(--accent-green-light);
-  color: var(--text-main);
-  font-weight: 700;
-}
-
-/* Footer */
+/* FOOTER */
 .site-footer {
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  text-align: center;
-  padding: 16px 24px;
+    background: #F0ECE7;
 }
