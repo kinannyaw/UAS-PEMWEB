@@ -28,6 +28,7 @@ if (!isset($jalurAset)) {
 
     <link rel="stylesheet"
           href="<?= htmlspecialchars($jalurAset) ?>/aset/css/gaya.css">
+          
 </head>
 
 <body>
@@ -44,4 +45,4 @@ if (!isset($jalurAset)) {
     </div>
 </header>
 
-<main class="main-content">
+<main class="main-content"></main>
