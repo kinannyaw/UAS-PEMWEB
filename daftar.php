@@ -1,14 +1,18 @@
 <?php
 session_start();
 
-if (isset($_SESSION['id_pengguna'])) {
-    header("Location: index.php");
+// Jika sudah login, langsung arahkan ke dasbor sesuai peran
+if (isset($_SESSION['id_pengguna']) && isset($_SESSION['peran'])) {
+    if ($_SESSION['peran'] === 'media') {
+        header('Location: media/dasbor.php');
+        exit;
+    }
+    header('Location: mahasiswa/dasbor.php');
     exit;
 }
 
-$pesan_error = $_SESSION['error'] ?? '';
-$pesan_sukses = $_SESSION['sukses'] ?? '';
-unset($_SESSION['error'], $_SESSION['sukses']);
+$pesan_error = $_SESSION['error'] ?? ($_GET['error'] ?? '');
+unset($_SESSION['error']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -19,50 +23,45 @@ unset($_SESSION['error'], $_SESSION['sukses']);
     <link rel="stylesheet" href="aset/css/gaya.css">
 </head>
 <body>
-    <div style="max-width: 420px; margin: 50px auto; padding: 24px; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif;">
-        <h2 style="margin-top: 0;">Daftar Akun Mahasiswa</h2>
-        <p style="color: #666; font-size: 14px;">Buat akun untuk mengajukan prestasi di RAMS.</p>
+    <main class="container" style="max-width: 480px; margin-top: 40px; margin-bottom: 40px;">
+        <div class="header-halaman" style="text-align: center;">
+            <h1 class="brand-title">RAMS</h1>
+            <p class="subtitle">Daftar Akun Mahasiswa Baru</p>
+        </div>
 
-        <?php if ($pesan_error): ?>
-            <div style="background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-size: 14px;">
-                <?= htmlspecialchars($pesan_error); ?>
-            </div>
-        <?php endif; ?>
+        <div class="kartu-form">
+            <?php if (!empty($pesan_error)): ?>
+                <div class="alert alert-error">
+                    <?= htmlspecialchars($pesan_error, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            <?php endif; ?>
 
-        <form action="proses_daftar.php" method="POST">
-            <div style="margin-bottom: 12px;">
-                <label for="nama_lengkap" style="display: block; margin-bottom: 4px;">Nama Lengkap</label>
-                <input type="text" id="nama_lengkap" name="nama_lengkap" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-            </div>
+            <form action="proses_daftar.php" method="POST">
+                <div class="grup-form">
+                    <label for="nama_lengkap">Nama Lengkap</label>
+                    <input type="text" id="nama_lengkap" name="nama_lengkap" placeholder="Masukkan nama lengkap" required>
+                </div>
 
-            <div style="margin-bottom: 12px;">
-                <label for="nomor_identitas" style="display: block; margin-bottom: 4px;">NIM</label>
-                <input type="text" id="nomor_identitas" name="nomor_identitas" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-            </div>
+                <div class="grup-form">
+                    <label for="surel">Email (Surel)</label>
+                    <input type="email" id="surel" name="surel" placeholder="contoh@rams.ac.id" required>
+                </div>
 
-            <div style="margin-bottom: 12px;">
-                <label for="surel" style="display: block; margin-bottom: 4px;">Email</label>
-                <input type="email" id="surel" name="surel" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-            </div>
+                <div class="grup-form">
+                    <label for="kata_sandi">Kata Sandi</label>
+                    <input type="password" id="kata_sandi" name="kata_sandi" placeholder="Minimal 6 karakter" required>
+                </div>
 
-            <div style="margin-bottom: 12px;">
-                <label for="kata_sandi" style="display: block; margin-bottom: 4px;">Kata Sandi</label>
-                <input type="password" id="kata_sandi" name="kata_sandi" minlength="6" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-            </div>
+                <button type="submit" class="tombol tombol-biru" style="width: 100%; margin-top: 6px;">
+                    Daftar Sekarang
+                </button>
+            </form>
 
-            <div style="margin-bottom: 16px;">
-                <label for="konfirmasi_sandi" style="display: block; margin-bottom: 4px;">Konfirmasi Kata Sandi</label>
-                <input type="password" id="konfirmasi_sandi" name="konfirmasi_sandi" minlength="6" required style="width: 100%; padding: 8px; box-sizing: border-box;">
-            </div>
-
-            <button type="submit" style="width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                Daftar Sekarang
-            </button>
-        </form>
-
-        <p style="text-align: center; margin-top: 16px; font-size: 14px;">
-            Sudah punya akun? <a href="masuk.php">Masuk di sini</a>
-        </p>
-    </div>
+            <p class="text-center" style="margin-top: 18px; padding: 0; font-size: 14px;">
+                Sudah punya akun?
+                <a href="masuk.php" style="font-weight: 700; text-decoration: underline;">Masuk di sini</a>
+            </p>
+        </div>
+    </main>
 </body>
 </html>
